@@ -1,0 +1,77 @@
+name: Refresh Observatory Profile
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build profile assets and README
+        run: npm run build
+
+      - name: Run profile test suite
+        run: npm test
+
+      - name: Verify generated outputs are committed
+        if: github.event_name == 'pull_request'
+        run: git diff --exit-code README.md assets/
+
+  refresh:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Collect live repository receipts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RECEIPTS_PAT: ${{ secrets.RECEIPTS_PAT }}
+        run: node scripts/collect-receipts.mjs
+
+      - name: Rebuild SVGs and README
+        run: npm run build
+
+      - name: Run profile test suite
+        run: npm test
+
+      - name: Commit and push refreshed profile if changed
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add receipts.json README.md assets/
+            git commit -m "chore: refresh observatory receipts"
+            git push
+          else
+            echo "No changes to commit."
+          fi

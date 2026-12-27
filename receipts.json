@@ -1,0 +1,36 @@
+{
+  "updatedAt": "2026-12-27",
+  "projects": {
+    "turn20": {
+      "totalCommits": 17,
+      "stampedCommits": 0,
+      "tagNote": "no tag",
+      "testsPassed": 794,
+      "testsTotal": 794,
+      "evalSuitesPassed": 6,
+      "evalSuitesTotal": 6,
+      "scannerTrials": 628,
+      "trailersText": "0 / 17 (no tag)",
+      "checksText": "794 / 794 tests, 6 / 6 evals"
+    },
+    "radish": {
+      "totalCommits": 127,
+      "stampedCommits": 118,
+      "pct": 93,
+      "modelCount": 3,
+      "familyCount": 2,
+      "testFiles": 200,
+      "trailersText": "118 / 127 (93%)",
+      "checksText": "200 test files, eval suite in repo"
+    },
+    "lovage": {
+      "totalCommits": 2,
+      "stampedCommits": 0,
+      "tagNote": "plans",
+      "evalSuitesDesigned": 5,
+      "trailersText": "0 / 2 (plans)",
+      "checksText": "5 eval suites designed"
+    },
+    "skills": {}
+  }
+}

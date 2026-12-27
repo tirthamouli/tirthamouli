@@ -1,0 +1,254 @@
+# Single source of truth for the Night Observatory GitHub profile.
+# Edit this file and run `npm run build && npm test` to regenerate README.md and assets/*.svg.
+
+profile:
+  name: Tirthamouli Baidya
+  tagline: Distributed systems by day. Agent-built projects by night.
+  taglineMobile:
+    - Distributed systems by day.
+    - Agent-built projects by night.
+  sub: Deterministic harnesses, evals, and side projects from Bengaluru.
+  subMobile:
+    - Deterministic harnesses, evals,
+    - and side projects from Bengaluru.
+  coords: 12.97° N, 77.59° E
+  githubUser: tirthamouli
+  website: https://radishdojo.com
+  heroAlt: >-
+    Tirthamouli Baidya. Distributed systems by day. Agent-built projects by night.
+    Deterministic harnesses, evals, and side projects from Bengaluru (12.97° N, 77.59° E).
+    A glass observatory dome under a star chart, where a constellation sprout's roots
+    transition into gold and cyan circuit traces.
+  intro:
+    - >-
+      Hi, I'm Tirthamouli. By day I'm a senior engineer at Google, working on the
+      distributed systems behind data center infrastructure. Mostly I make busy
+      databases calm and big dashboards fast. The details stay behind the badge reader.
+    - I'm also a TypeScript readability reviewer there, so yes, I saw that `any`.
+    - >-
+      For four and a half years most of my code lived behind a corporate repo. Lately
+      software engineering hit a real inflection point, and I wanted to find out what
+      near-total automation looks like when you hold it to production standards. So this
+      profile is awake again, with a few robots helping out.
+    - >-
+      Outside work I'm into stories, games, and stargazing, and I tend to look for
+      architecture in everything: data centers, Rubik's cubes, RPG plots, night skies,
+      and at around 2 a.m., free will. Current rabbit hole: does free will survive a
+      deterministic replay harness? Early results are inconclusive.
+  thesis:
+    heading: How these get built
+    paragraphs:
+      - >-
+        A big side project doesn't prove much anymore. A credit card and a long weekend
+        can generate forty thousand lines. The hard part now is code you can trust
+        without reading every line of it.
+      - >-
+        Every project here runs through the same loop. Specs come before code, tests are
+        locked before an agent touches anything, a model from a different family reviews
+        every diff, and evals get the final say. Newer repos stamp commits with trailers
+        recording what ran.
+    pipelineAlt: >-
+      Seven-stage engineering pipeline: 1 Spec, PRD and invariants written first.
+      2 Plan, split into stacked commits. 3 Locked tests, tests frozen before any code.
+      4 Build, agents code to the tests. 5 Cross-review, another family audits the diff.
+      6 Evals, deterministic suites decide what ships. 7 Receipts, commit trailers
+      record the run.
+    closing: I pick the problems and own what ships. The agents work inside those guardrails.
+  projectsSection:
+    heading: Active projects
+    callout: "The only public build so far: **[play Turn20 in your browser](https://tirthamouli.github.io/turn_twenty/)**."
+    plainTextSummary: Read the project cards as plain text
+  receiptsSection:
+    heading: Receipts
+    intro: >-
+      Don't take my word for it. This is what the commit logs and eval reports say.
+      A GitHub Action rebuilds this table daily, and yes, the Action has tests too.
+    footnoteTemplate: >-
+      Radish's loop runs **{modelCount} models across {familyCount} families**: one plans
+      and writes tests, another builds, and a different family reviews. Nobody grades
+      their own homework.
+  earlierWork:
+    heading: Earlier work (2018 to 2022)
+    summary: Older public repos
+    items:
+      - name: binary-tree-visualizer
+        url: https://github.com/tirthamouli/binary-tree-visualizer
+        note: 20 stars, which in 2021 felt like going viral.
+      - name: sudoku
+        url: https://github.com/tirthamouli/sudoku
+        note: watch backtracking get stuck and unstuck. Weirdly relaxing.
+      - name: virtual_dom
+        url: https://github.com/tirthamouli/virtual_dom
+        note: I built a virtual DOM to understand React. It worked. I understand React.
+      - plain: "Everything else: older tutorials and weekend experiments."
+  elsewhere:
+    heading: Elsewhere
+    body: "[radishdojo.com](https://radishdojo.com) and LinkedIn (being refreshed next)."
+    disclaimer: Views are my own. The robots' views are theirs, and they get reviewed.
+
+pipeline:
+  - title: Spec
+    line1: PRD & invariants
+    line2: written first
+  - title: Plan
+    line1: split into
+    line2: stacked commits
+  - title: Locked tests
+    line1: tests frozen
+    line2: before any code
+  - title: Build
+    line1: agents code
+    line2: to the tests
+  - title: Cross-review
+    line1: other family
+    line2: audits the diff
+  - title: Evals
+    line1: suites decide
+    line2: what ships
+  - title: Receipts
+    line1: commit trailers
+    line2: record the run
+
+projects:
+  - id: turn20
+    name: Turn20
+    visibility: public
+    status: live
+    repo: tirthamouli/turn_twenty
+    liveUrl: https://tirthamouli.github.io/turn_twenty/
+    illustration: cube
+    haloColor: gold
+    desc:
+      - A 3D Rubik's cube studio that solves any
+      - scramble in your browser. Two solvers race.
+    altSummary: >-
+      Turn20 (Public, Live): a 3D Rubik's cube studio that solves any scramble in your
+      browser; {testsPassed} of {testsTotal} tests passing, {evalSuitesPassed} of
+      {evalSuitesTotal} eval suites.
+    plainText: >-
+      a 3D Rubik's cube studio. A from-scratch TypeScript Kociemba solver races an
+      optimal WASM solver, and a camera scanner reads your physical cube. 100% browser,
+      no server. {testsPassed} / {testsTotal} tests passing, {evalSuitesPassed} /
+      {evalSuitesTotal} eval suites ({scannerTrials} synthetic scanner trials).
+    liveLinkLabel: Play it
+    specs:
+      - [Tests, "{testsPassed} / {testsTotal} passing"]
+      - [Evals, "{evalSuitesPassed} / {evalSuitesTotal} suites ({scannerTrials} scanner trials)"]
+      - [Runtime, "100% browser (TS + WASM)"]
+      - [Status, Live on GitHub Pages]
+    receipt:
+      includeInTable: true
+      tableOrder: 2
+      evalReportPath: EVAL_REPORT.md
+      baseline:
+        totalCommits: 17
+        stampedCommits: 0
+        tagNote: no tag
+        testsPassed: 794
+        testsTotal: 794
+        evalSuitesPassed: 6
+        evalSuitesTotal: 6
+        scannerTrials: 628
+        trailersText: 0 / 17 (no tag)
+        checksText: 794 / 794 tests, 6 / 6 evals
+
+  - id: radish
+    name: Project Radish
+    visibility: private
+    status: active
+    repo: tirthamouli/project_radish
+    illustration: radish
+    haloColor: cyan
+    desc:
+      - A local-first workbench for long-running AI
+      - work. Threads that remember why you started.
+    altSummary: >-
+      Project Radish (Private, Active): a local-first workbench for long-running AI
+      work; {stampedCommits} of {totalCommits} agent-run commits, {testFiles} test
+      files, {modelCount} models across {familyCount} families.
+    plainText: >-
+      a local-first workbench for long-running AI work. Threads that remember why you
+      started. TypeScript, Hono, React 19, SQLite. {stampedCommits} / {totalCommits}
+      commits stamped by the harness ({pct}%), {testFiles} test files, {modelCount}
+      models across {familyCount} families.
+    specs:
+      - [Agent commits, "{stampedCommits} / {totalCommits} ({pct}%)"]
+      - [Test files, "{testFiles} and counting"]
+      - [Crew, "{modelCount} models across {familyCount} families"]
+      - [Stack, "TypeScript, Hono, React 19, SQLite"]
+    receipt:
+      includeInTable: true
+      tableOrder: 1
+      trailerPrefix: Radish-
+      testFilePattern: "\\.(test|spec)\\.(ts|tsx|js|mjs|cjs)$"
+      baseline:
+        totalCommits: 127
+        stampedCommits: 118
+        pct: 93
+        modelCount: 3
+        familyCount: 2
+        testFiles: 200
+        trailersText: 118 / 127 (93%)
+        checksText: 200 test files, eval suite in repo
+
+  - id: lovage
+    name: Lovage
+    visibility: private
+    status: blueprint
+    repo: tirthamouli/lovage
+    illustration: umbel
+    haloColor: cyan
+    desc:
+      - A deterministic story engine for games.
+      - Characters remember, gossip, stay on plot.
+    altSummary: >-
+      Lovage (Private, Blueprint): a deterministic Rust story engine for games where
+      characters remember and gossip; 40 Phase 0 commits planned, {evalSuitesDesigned}
+      eval suites designed.
+    plainText: >-
+      a deterministic story engine for games. Characters remember, gossip, and can't
+      be sweet-talked off the plot. Written in Rust, fixed-point (no floats), targeting
+      Native, WASM, Mobile, and Cloud. 40 Phase 0 commits planned, {evalSuitesDesigned}
+      eval suites designed.
+    specs:
+      - [Core, "Rust, fixed-point (no floats)"]
+      - [Phase 0, 40 commits planned]
+      - [Evals, "{evalSuitesDesigned} suites designed"]
+      - [Targets, "Native, WASM, Mobile, Cloud"]
+    receipt:
+      includeInTable: true
+      tableOrder: 3
+      trailerPrefix: Lovage-
+      baseline:
+        totalCommits: 2
+        stampedCommits: 0
+        tagNote: plans
+        evalSuitesDesigned: 5
+        trailersText: 0 / 2 (plans)
+        checksText: 5 eval suites designed
+
+  - id: skills
+    name: Agent Skills
+    visibility: private
+    status: ongoing
+    repo: tirthamouli/agent-skills
+    illustration: graft
+    haloColor: sage
+    desc:
+      - The orchestration harness itself. Spec to
+      - stacked commits, locked tests, model routing.
+    altSummary: >-
+      Agent Skills (Private, Ongoing): the orchestration harness itself; 15 authored
+      skills, 9 upstream, adapters for Antigravity and Cursor.
+    plainText: >-
+      the harness that builds everything above. Spec to plan to stacked commits, tests
+      locked first, cross-family review, model routing. 15 authored skills and 9
+      upstream, with adapters for Antigravity and Cursor.
+    specs:
+      - [Skills, "15 authored, 9 upstream"]
+      - [Core, "spec, stack & code orchestrators"]
+      - [Mode, Cross-family review + locked TDD]
+      - [Adapters, Antigravity & Cursor]
+    receipt:
+      includeInTable: false
+      baseline: {}
